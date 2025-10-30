@@ -1,0 +1,98 @@
+import java.util.Scanner;
+abstract class Device {
+    int deviceId;
+    String brand;
+    double price;
+
+    Device(int deviceId, String brand, double price) {
+        this.deviceId = deviceId;
+        this.brand = brand;
+        this.price = price;
+    }
+
+    abstract void displayDetails();
+}
+interface Discountable {
+    void applyDiscount(double percentage);
+    double finalPrice();
+}
+class Smartphone extends Device implements Discountable {
+    double discountedPrice;
+
+    Smartphone(int deviceId, String brand, double price) {
+        super(deviceId, brand, price);
+        discountedPrice = price;
+    }
+    public void applyDiscount(double percentage) {
+        discountedPrice = price - (price * percentage / 100);
+        System.out.println("Discount applied: " + percentage + "%");
+    }
+    public double finalPrice() {
+        return discountedPrice;
+    }
+    void displayDetails() {
+        System.out.println("\nDevice Details:");
+        System.out.println("Device ID: " + deviceId);
+        System.out.println("Brand: " + brand);
+        System.out.println("Original Price: " + price);
+        System.out.println("Final Price: " + discountedPrice);
+    }
+}
+public class SampleApplication {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Smartphone phone = null;
+        int choice;
+
+        do {
+            System.out.println("\nSmart Device Store Menu ");
+            System.out.println("1. Add Smartphone");
+            System.out.println("2. Apply Discount");
+            System.out.println("3. View Device Details");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter Device ID: ");
+                    int id = sc.nextInt();
+                    sc.nextLine(); 
+                    System.out.print("Enter Brand: ");
+                    String brand = sc.nextLine();
+                    System.out.print("Enter Price: ");
+                    double price = sc.nextDouble();
+                    phone = new Smartphone(id, brand, price);
+                    System.out.println("Smartphone added successfully.");
+                    break;
+
+                case 2:
+                    if (phone != null) {
+                        System.out.print("Enter discount percentage: ");
+                        double per = sc.nextDouble();
+                        phone.applyDiscount(per);
+                    } else {
+                        System.out.println("Add smartphone first.");
+                    }
+                    break;
+
+                case 3:
+                    if (phone != null) {
+                        phone.displayDetails();
+                    } else {
+                        System.out.println("No device details available.");
+                    }
+                    break;
+                case 4:
+                    System.out.println("Exiting...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice! Try again.");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
